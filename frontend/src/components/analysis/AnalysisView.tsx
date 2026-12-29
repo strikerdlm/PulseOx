@@ -39,7 +39,7 @@ export function AnalysisView(): JSX.Element {
     return () => {
       cancelled = true;
     };
-  }, [serverBacked, name]);
+  }, [serverBacked, name, samples]);
 
   return (
     <div className="grid grid-cols-1 gap-5 lg:grid-cols-[340px_1fr]">
@@ -47,6 +47,7 @@ export function AnalysisView(): JSX.Element {
         <ImportPanel
           activeName={name}
           onLoad={(s, n, backed) => {
+            setAnalysis(null);
             setSamples(s);
             setName(n);
             setServerBacked(backed);
